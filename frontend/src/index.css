@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-deep text-slate-100 font-display antialiased;
+  background-image:
+    radial-gradient(1200px 600px at 10% -10%, rgba(34,211,238,0.10), transparent 60%),
+    radial-gradient(900px 500px at 100% 10%, rgba(167,139,250,0.12), transparent 60%),
+    radial-gradient(800px 500px at 50% 120%, rgba(163,230,53,0.08), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Grid overlay */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #22d3ee, #a78bfa, #a3e635, #22d3ee);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  @apply animate-gradient;
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(22,27,61,0.6), rgba(15,19,48,0.4));
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.chip {
+  @apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono border border-white/10 bg-white/5 text-slate-300;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #07091a; }
+::-webkit-scrollbar-thumb { background: #1e2450; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #2a326b; }
